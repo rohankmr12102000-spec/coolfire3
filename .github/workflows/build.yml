@@ -9,6 +9,10 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle assembleDebug
+      - name: Unzip and build
+        run: |
+          unzip -o "*.zip"
+          cd "$(dirname "$(find . -name settings.gradle | head -1)")"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: coolfire-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: coolfire-apk, path: '**/app-debug.apk' }
